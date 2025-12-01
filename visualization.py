@@ -39,12 +39,14 @@ def model_to_image(model: EvacuationModel) -> np.ndarray:
 
 def plot_static_field(model: EvacuationModel, exit_id: int = 0):
     """
-    Muestra el campo estático para una salida.
+    Muestra el campo estático con el valor mínimo de todas las salidas.
     """
-    field = model.static_fields[exit_id]
-    plt.figure()
-    plt.imshow(field, origin="upper")
-    plt.title(f"Campo estático - salida {exit_id}")
+    # Compute element-wise minimum across all static fields
+    min_field = np.minimum.reduce(model.static_fields)
+    # Second max number
+    s_max_number = np.unique(min_field.flatten())[-2]    
+    plt.imshow(min_field, origin="upper", vmin=0, vmax=s_max_number)
+    plt.title("Campo estático - mínimo de todas las salidas")
     plt.colorbar(label="peso estático")
     plt.axis("off")
     plt.show()
