@@ -45,7 +45,7 @@ class EvacuationGUI:
         self.fig.text(
             0.99,
             0.01,
-            "Fredy Anaya\nDaniel Ceron\nJuan",
+            "Fredy Anaya\nDaniel Ceron\nJuan Morán",
             ha="right",
             va="bottom",
             fontsize=8,

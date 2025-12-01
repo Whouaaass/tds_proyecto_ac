@@ -32,7 +32,7 @@ def main():
         ),
     ]
 
-    gui = EvacuationGUI(scenarios, max_steps=600, mode="adapted", interval=120)
+    gui = EvacuationGUI(scenarios, max_steps=600, mode="adapted", interval=120)    
     plt.show()
 
 

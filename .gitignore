@@ -1,2 +1,3 @@
 .venv
 evacuation_ca_*
+__pycache__
